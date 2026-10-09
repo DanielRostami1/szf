@@ -1,15 +1,15 @@
 #------Dictaionary bei recipes.py
 
 all_recipes = {
-    "pizza": {
+    "Pizza": {
         "zutaten": ["mehl", "tomaten", "kaese"],
         "zubereitung": "Teig herstellen und Pizza backen."
     },
-    "salat": {
+    "Salat": {
         "zutaten": ["salat", "tomaten", "gurke"],
         "zubereitung": "Zutaten schneiden und mischen."
     },
-    "pasta": {
+    "Pasta": {
         "zutaten": ["nudeln", "tomatensauce", "kaese"],
         "zubereitung": "Nudeln kochen und mit Sauce vermischen."
     }
@@ -36,7 +36,7 @@ def get_user_recipes():
        list_user_input = user_input.split(",")# mit split(",) machen Wir Eingabe getrennt mit komma und in eine liste
        available_recipes = [] # Eine leere liste brauchen wir für vorhandene liste einfügen
        for zutat in list_user_input:
-           available_recipes.append(zutat)# mit append fügen wir ein die zutat in list_user_input
+           available_recipes.append(zutat.strip())# mit append fügen wir ein die zutat in list_user_input
 
        return available_recipes
 
@@ -55,8 +55,8 @@ def find_recipes(available_recipes):
             print(name.upper())
             print(f"Zutaten:\n{rezept['zutaten']}")
             print(f"Zubereitung:\n{rezept['zubereitung']}")
-        if not found:
-            print("Leider Rezpt nicht gefunden")
+    if not found:
+            print("Leider Rezept nicht gefunden")
     return available_recipes
 ###############################################################################################################
 
