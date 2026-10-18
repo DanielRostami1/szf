@@ -5,10 +5,10 @@ from recipes import find_recipes
 
 def main():
     while True:
-        auswahl = input("\n1) Alle rezepte anzeigen\n"
+        choice = input("\n1) Alle rezepte anzeigen\n"
                         "2) Rezepte nach vorhandenen zutaten finden\n"
                         "3) Programm Beendet!\n dein Auswahl?").lower().strip()
-        match auswahl:
+        match choice:
             case "1":
                 show_all_recipes()
             case "2":
