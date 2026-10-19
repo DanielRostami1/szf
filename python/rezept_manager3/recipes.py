@@ -17,11 +17,12 @@ all_recipes = {
         "name": "pasta",
         "ingredients":["nudeln", "tomatensauce", "kaese"],
         "instructions": "Nudeln kochen und mit Sauce vermischen."
-    }
+    },
+
 }
 
-counter = count(4) # Zähler für neue ID, startet bei 4
-
+#counter = count(4) # Zähler für neue ID, startet bei 4
+#new_id = max(all_recipes.keys(), default=0) + 1
 
 
 ##################################################################
@@ -79,9 +80,12 @@ def add_recipes(): # Funktion: neues Rezept hinzufügen
 
     #bevor speichern eingabe Valideren
     if not check_input(name,list_add_ingredient):
+        print("es wird nicht gespeichert , ungueltig!")
         return # abbrechen rezept wird nicht gespeichert
+    # Neue ID automatisch berechnen
+    new_id = max(all_recipes.keys(), default=0) + 1
     # eingabe speichern
-    all_recipes[next(counter)] = {# neue ID vom Zähler holen und neue Rezept speichern
+    all_recipes[new_id ] = { # Neues Rezept unter der automatisch berechneten ID speichern
         "name": name,
         "ingredients": list_add_ingredient,
         "instructions": add_instruction

@@ -1,7 +1,9 @@
 #Rezepte Manager 3
+from menu import menu
 
-from menu import main
 
+def main():
+    menu()
 
 if __name__ == "__main__":
     main()
