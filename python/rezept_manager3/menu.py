@@ -1,11 +1,10 @@
 from recipes import show_all_recipes
-from recipes import get_user_recipes
-from recipes import find_recipes
 from recipes import add_recipes
 from recipes import remove_recipe
 from jason import save_recipe
 from jason import load_recipes
 from recipes import edit_recipe
+from recipes import get_and_find_recipe
 
 def menu():
     while True:
@@ -21,10 +20,9 @@ def menu():
         match auswahl:
             case "1":
                 show_all_recipes()
-            case "2":
-                print("Rezepte suchen...")  # Platzhalter
-                available_recipes = get_user_recipes()#erst Zutaten abfragen
-                find_recipes(available_recipes) # dann Ergebniss übergeben
+            case "2":# rezept holen und suchen
+                print("Rezepte suchen...")
+                get_and_find_recipe()
             case "3":# Edit Rezepte
                 edit_recipe()
             case "4": #rezept einfuegen
