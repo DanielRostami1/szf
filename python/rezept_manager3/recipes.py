@@ -3,17 +3,17 @@ from itertools import count
 #------Dictaionary bei recipes.py
 
 all_recipes = {
-    "1": {
+    1: {
         "name": "pizza",
         "ingredients": ["mehl", "tomaten", "kaese"],
         "instructions": "Teig herstellen und Pizza backen."
     },
-    "2": {
+   2: {
         "name": "salat",
         "ingredients": ["salat", "tomaten", "gurke"],
         "instructions": "Zutaten schneiden und mischen."
     },
-    "3": {
+    3: {
         "name": "pasta",
         "ingredients":["nudeln", "tomatensauce", "kaese"],
         "instructions": "Nudeln kochen und mit Sauce vermischen."
@@ -61,7 +61,7 @@ def find_recipes(available_recipes):
                 break # wenn die zutat nicht in rezept ist dann abbrechen brauchen wir keine weitere prufen
         if  is_recipe_ok: # Wenn rezept passt und zutat in rezept ist dann
             found = True # gefunden
-            print(f"id: {name.upper()}")
+            print(f"id: {name}")
             print(f"{recipe['name']}\n Zutaten:\n{recipe['ingredients']}\n")
             print(f"Zubereitung:\n{recipe['instructions']}")
     if not found: # wenn kein Rezept gepasst hat
@@ -81,7 +81,7 @@ def add_recipes(): # Funktion: neues Rezept hinzufügen
     if not check_input(name,list_add_ingredient):
         return # abbrechen rezept wird nicht gespeichert
     # eingabe speichern
-    all_recipes[str(next(counter))] = {# neue ID vom Zähler holen und neue Rezept speichern
+    all_recipes[next(counter)] = {# neue ID vom Zähler holen und neue Rezept speichern
         "name": name,
         "ingredients": list_add_ingredient,
         "instructions": add_instruction
