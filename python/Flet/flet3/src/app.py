@@ -1,5 +1,6 @@
 import flet as ft
 from recipes import all_recipes
+import json
 
 
 def app(page: ft.Page):
@@ -26,6 +27,11 @@ def app(page: ft.Page):
     delete_name_feld = ft.TextField(label="Welches Rezept moechten Sie loeschen?", visible=False)
     delete_button = ft.Button("Rezept loeschen", visible=False)
 
+    # #####################################################################3
+    # felder laden (button 7)
+    load_file_feld = ft.TextField(label="Name der Json Datei:",visible=False)
+    load_button = ft.Button("Datei laden",visible=False)
+
     # ---------- Hilfsfunktion: alle Felder ausblenden ----------
     def alle_felder_ausblenden():
         zutaten_feld.visible = False
@@ -36,8 +42,10 @@ def app(page: ft.Page):
         save_button.visible = False
         delete_name_feld.visible = False
         delete_button.visible = False
+        load_file_feld.visible = False  # <-- NEU
+        load_button.visible = False
 
-    # ---------- Button 1 ----------
+        # ---------- Button 1 ----------
     def show_all_recipes(e):
         alle_felder_ausblenden()
         ausgabe.controls.clear()
@@ -135,7 +143,7 @@ def app(page: ft.Page):
             return
 
         new_id = max(all_recipes.keys(), default=0) + 1
-        all_recipes[new_id] = {
+        all_recipes[str(new_id)] = {
             "name": name,
             "ingredients": list_add_ingredient,
             "instructions": add_instruction
@@ -173,6 +181,46 @@ def app(page: ft.Page):
 
     delete_button.on_click = remove_recipe
 
+
+    ###############################################
+    # Button 7 felder sichtbar machen
+    def load_recipes_start(e):
+        ausgabe.controls.clear()
+        alle_felder_ausblenden()
+        load_file_feld.visible = True
+        load_button.visible = True
+        page.update()
+
+    ########### load_recipes
+    def load_recipes(e):
+        ausgabe.controls.clear()
+        # input() wird durch das Flet-Textfeld ersetzt
+        file_name = load_file_feld.value.strip()
+        try:
+            # Datei oeffnen und JSON laden
+            with open(file_name, "r", encoding="utf-8") as file:
+                loaded = json.load(file)  # JSON-Daten in Python umwandeln
+            all_recipes.update(loaded)  # geladene Rezepte ins Dictionary einfuegen
+            ausgabe.controls.append(ft.Text("Rezepte wurden geladen."))
+        except FileNotFoundError:
+            ausgabe.controls.append(ft.Text("Datei nicht gefunden"))
+        page.update()
+
+        # Laden-Button mit load_recipes verbinden
+
+    load_button.on_click = load_recipes
+
+    # ---------- Button 6: create_recipe (deine Logik, print() -> Text) ----------
+    def create_recipe(e):
+        ausgabe.controls.clear()
+        alle_felder_ausblenden()
+        # "w": Datei schreiben und erstellen, wenn nicht vorhanden
+        # ensure_ascii=False, damit Umlaute erhalten bleiben
+        with open("recipe.json", "w", encoding="utf-8") as file:
+            json.dump(all_recipes, file, ensure_ascii=False, indent=4)
+        ausgabe.controls.append(ft.Text("Rezepte wurden gespeichert."))
+        page.update()
+
     # ---------- Menue ----------
     page.add(
         ft.Column(
@@ -182,8 +230,8 @@ def app(page: ft.Page):
                 ft.Button("3) Rezept bearbeiten", disabled=True),
                 ft.Button("4) Rezept einfuegen", on_click=add_recipe),
                 ft.Button("5) Rezept loeschen", on_click=remove_recipe_start),
-                ft.Button("6) Rezepte speichern", disabled=True),
-                ft.Button("7) Rezepte laden", disabled=True),
+                ft.Button("6) Rezepte speichern", on_click=create_recipe),
+                ft.Button("7) Rezepte laden",on_click=load_recipes_start),
             ]
         )
     )
@@ -196,7 +244,10 @@ def app(page: ft.Page):
     page.add(save_button)
     page.add(delete_name_feld)
     page.add(delete_button)
+    page.add(load_file_feld)
+    page.add(load_button)
     page.add(ausgabe)
+
 
 
 if __name__ == "__main__":
