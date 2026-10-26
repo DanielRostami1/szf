@@ -31,6 +31,15 @@ def app(page: ft.Page):
     # felder laden (button 7)
     load_file_feld = ft.TextField(label="Name der Json Datei:",visible=False)
     load_button = ft.Button("Datei laden",visible=False)
+    ##################################################################################3
+    #felder 3 bearbeiten button3
+    edit_name_feld = ft.TextField(label="Welches Rezept moechten Sie bearbeiten?",visible=False)
+    edit_suchen_button = ft.Button("Rezept suchen", visible=False)
+    edit_new_name_feld = ft.TextField(label="Neuer Rezeptname:",visible=False)
+    edit_ingredients_feld = ft.TextField(label="Neue Zutaten (getrent mit komma)",visible=False)
+    edit_instructions_feld = ft.TextField(label="Neue Zubereitun:",visible=False)
+    edit_button = ft.Button("Rezept aktualisieren",visible=False)
+
 
     # ---------- Hilfsfunktion: alle Felder ausblenden ----------
     def alle_felder_ausblenden():
@@ -42,8 +51,14 @@ def app(page: ft.Page):
         save_button.visible = False
         delete_name_feld.visible = False
         delete_button.visible = False
-        load_file_feld.visible = False  # <-- NEU
+        load_file_feld.visible = False
         load_button.visible = False
+        edit_suchen_button.visible = False
+        edit_name_feld.visible=False
+        edit_new_name_feld.visible=False
+        edit_ingredients_feld.visible=False
+        edit_instructions_feld.visible=False
+        edit_button.visible = False
 
         # ---------- Button 1 ----------
     def show_all_recipes(e):
@@ -143,7 +158,7 @@ def app(page: ft.Page):
             return
 
         new_id = max(all_recipes.keys(), default=0) + 1
-        all_recipes[str(new_id)] = {
+        all_recipes[new_id] = {
             "name": name,
             "ingredients": list_add_ingredient,
             "instructions": add_instruction
@@ -181,7 +196,68 @@ def app(page: ft.Page):
 
     delete_button.on_click = remove_recipe
 
+    ######################################################################################
+    # button 3: fleder sichtbar machen
+    # ---------- Button 3, Schritt 1: nur Suchfeld zeigen ----------
+    def edit_recipe_start(e):
+        ausgabe.controls.clear()
+        alle_felder_ausblenden()
+        edit_name_feld.visible = True
+        edit_suchen_button.visible = True
+        page.update()
 
+    # ---------- Button 3, Schritt 2: Rezept suchen ----------
+    def edit_recipe_suchen(e):
+        ausgabe.controls.clear()
+        edit_name = edit_name_feld.value.strip().lower()
+
+        for key, value in all_recipes.items():
+            if value['name'] == edit_name:
+                ausgabe.controls.append(ft.Text("Rezept gefunden. Bitte neue Daten eingeben."))
+                # JETZT die 3 weiteren Felder sichtbar machen
+                edit_new_name_feld.visible = True
+                edit_ingredients_feld.visible = True
+                edit_instructions_feld.visible = True
+                edit_button.visible = True
+                page.update()
+                return  # gefunden -> fertig
+
+        ausgabe.controls.append(ft.Text("Rezept wurde nicht gefunden."))
+        page.update()
+
+    # ---------- Button 3, Schritt 3: Rezept aktualisieren ----------
+    def edit_recipe(e):
+        ausgabe.controls.clear()
+        edit_name = edit_name_feld.value.strip().lower()
+
+        for key, value in all_recipes.items():
+            if value['name'] == edit_name:
+                name = edit_new_name_feld.value.strip().lower()
+                ingredients = edit_ingredients_feld.value.strip().lower()
+                instructions = edit_instructions_feld.value.strip().lower()
+                list_ingredients = ingredients.split(",")
+
+                # SICHERHEIT: Validierung VOR dem Speichern
+                if not check_input(name, list_ingredients):
+                    ausgabe.controls.append(ft.Text("Bearbeitung abgebrochen."))
+                    page.update()
+                    return
+
+                all_recipes[key].update({
+                    "name": name,
+                    "ingredients": list_ingredients,
+                    "instructions": instructions
+                })
+                ausgabe.controls.append(ft.Text("Rezept wurde erfolgreich aktualisiert."))
+                page.update()
+                return
+
+        ausgabe.controls.append(ft.Text("Rezept wurde nicht gefunden."))
+        page.update()
+
+    # ---------- Buttons verbinden (main-Ebene) ----------
+    edit_suchen_button.on_click = edit_recipe_suchen
+    edit_button.on_click = edit_recipe
     ###############################################
     # Button 7 felder sichtbar machen
     def load_recipes_start(e):
@@ -227,7 +303,7 @@ def app(page: ft.Page):
             [
                 ft.Button("1) Alle Rezepte anzeigen", on_click=show_all_recipes),
                 ft.Button("2) Rezepte nach Zutaten finden", on_click=suche_starten),
-                ft.Button("3) Rezept bearbeiten", disabled=True),
+                ft.Button("3) Rezept bearbeiten",on_click=edit_recipe_start ),
                 ft.Button("4) Rezept einfuegen", on_click=add_recipe),
                 ft.Button("5) Rezept loeschen", on_click=remove_recipe_start),
                 ft.Button("6) Rezepte speichern", on_click=create_recipe),
@@ -246,6 +322,12 @@ def app(page: ft.Page):
     page.add(delete_button)
     page.add(load_file_feld)
     page.add(load_button)
+    page.add(edit_name_feld)
+    page.add(edit_suchen_button)
+    page.add(edit_new_name_feld)
+    page.add(edit_ingredients_feld)
+    page.add(edit_instructions_feld)
+    page.add(edit_button)
     page.add(ausgabe)
 
 

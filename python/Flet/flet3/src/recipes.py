@@ -2,17 +2,17 @@
 #------Dictaionary bei recipes.py
 
 all_recipes = {
-    "1": {
+    1: {
         "name": "pizza",
         "ingredients": ["mehl", "tomaten", "kaese"],
         "instructions": "Teig herstellen und Pizza backen."
     },
-   "2": {
+   2: {
         "name": "salat",
         "ingredients": ["salat", "tomaten", "gurke"],
         "instructions": "Zutaten schneiden und mischen. "
     },
-    "3": {
+    3: {
         "name": "pasta",
         "ingredients":["nudeln", "tomatensauce", "kaese"],
         "instructions":"Nudeln kochen und mit Sauce vermischen."
