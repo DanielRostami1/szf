@@ -5,8 +5,8 @@ from view.recipe_view import display_recipes  # Rezeptanzeige importieren
 
 
 # Formular zum Bearbeiten anzeigen
-def show_edit_form(arbeitsbereich, meldung, page):
-    arbeitsbereich.controls.clear()  # Alte Ausgabe entfernen
+def show_edit_form( content_area, meldung, page):
+    content_area.controls.clear()  # Alte Ausgabe entfernen
 
     bearbeiten_feld = ft.TextField(
         label="Bisheriger Rezeptname"
@@ -34,18 +34,18 @@ def show_edit_form(arbeitsbereich, meldung, page):
         meldung.value = message  # Rückmeldung anzeigen
 
         if success:  # Nur bei Erfolg aktualisieren
-            display_recipes(arbeitsbereich, get_all_recipes(), page)
+            display_recipes( content_area, get_all_recipes(), page)
 
         page.update()  # Oberfläche aktualisieren
 
-    arbeitsbereich.controls.append(
+    content_area.controls.append(
         ft.Text("Rezept bearbeiten", size=20)
     )
-    arbeitsbereich.controls.append(bearbeiten_feld)
-    arbeitsbereich.controls.append(neuer_name_feld)
-    arbeitsbereich.controls.append(zutaten_feld)
-    arbeitsbereich.controls.append(zubereitung_feld)
-    arbeitsbereich.controls.append(
+    content_area.controls.append(bearbeiten_feld)
+    content_area.controls.append(neuer_name_feld)
+    content_area.controls.append(zutaten_feld)
+    content_area.controls.append(zubereitung_feld)
+    content_area.controls.append(
         ft.Button("Rezept bearbeiten", on_click=edit_recipe_click)
     )
     page.update()  # Oberfläche aktualisieren

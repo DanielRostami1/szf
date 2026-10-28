@@ -5,8 +5,8 @@ from view.recipe_view import display_recipes  # Rezeptanzeige importieren
 
 
 # Formular zum Hinzufügen anzeigen
-def show_add_form(arbeitsbereich, meldung, page):
-    arbeitsbereich.controls.clear()  # Alte Ausgabe entfernen
+def show_add_form( content_area, meldung, page):
+    content_area.controls.clear()  # Alte Ausgabe entfernen
 
     name_feld = ft.TextField(label="Rezeptname")  # Namensfeld erstellen
     zutaten_feld = ft.TextField(
@@ -26,17 +26,17 @@ def show_add_form(arbeitsbereich, meldung, page):
         meldung.value = message  # Rückmeldung anzeigen
 
         if success:  # Nur bei Erfolg aktualisieren
-            display_recipes(arbeitsbereich, get_all_recipes(), page)
+            display_recipes( content_area, get_all_recipes(), page)
 
         page.update()  # Oberfläche aktualisieren
 
-    arbeitsbereich.controls.append(
+    content_area.controls.append(
         ft.Text("Neues Rezept hinzufügen", size=20)
     )
-    arbeitsbereich.controls.append(name_feld)
-    arbeitsbereich.controls.append(zutaten_feld)
-    arbeitsbereich.controls.append(zubereitung_feld)
-    arbeitsbereich.controls.append(
+    content_area.controls.append(name_feld)
+    content_area.controls.append(zutaten_feld)
+    content_area.controls.append(zubereitung_feld)
+    content_area.controls.append(
         ft.Button("Rezept hinzufügen", on_click=add_recipe_click)
     )
     page.update()  # Oberfläche aktualisieren

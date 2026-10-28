@@ -1,47 +1,14 @@
 
 #------Dictaionary bei recipes.py
 
-all_recipes = {
-    1: {
-        "name": "pizza",
-        "ingredients": ["mehl", "tomaten", "kaese"],
-        "instructions": "Teig herstellen und Pizza backen."
-    },
-   2: {
-        "name": "salat",
-        "ingredients": ["salat", "tomaten", "gurke"],
-        "instructions": "Zutaten schneiden und mischen."
-    },
-    3: {
-        "name": "pasta",
-        "ingredients":["nudeln", "tomatensauce", "kaese"],
-        "instructions": "Nudeln kochen und mit Sauce vermischen."
-    },
-
-}
+all_recipes = {}#Später speicheret  Rezepte mit einer ID als Schlüssel darin.
 
 
-
-
-##################################################################
-#   Mit A alle Rezepte anzeigen
-
-def show_all_recipes():# Funktion: zeigt alle Rezepte an
-    for  name,recipe in all_recipes.items():# geht durch jedes Rezept
-        print(f"\nrecipe {name}: {recipe['name']}")
-
-        print("Zutaten:")
-        for ingredient in recipe['ingredients']:# geht durch jede Zutat
-            print(ingredient)
-        print(f"Zubereitung:{recipe['instructions']}")
-
-###################################################################
 ############################################################################################
 # get recipe and find recipe
 
 # Rezepte anhand vorhandener Zutaten suchen
 def get_and_find_recipe(ingredient_input):
-    # Eingegebene Zutaten in Kleinbuchstaben umwandeln
     ingredient_input = ingredient_input.lower().strip()
 
     # Zutaten anhand der Kommas in eine Liste umwandeln
@@ -73,16 +40,16 @@ def get_and_find_recipe(ingredient_input):
 
     # Alle passenden Rezepte zurückgeben
     return found_recipes
-
+##############################################################################################
 ################################################################################################
 # add recipes
 # Neues Rezept hinzufügen
 def add_recipes(name, ingredients, instructions):
     # Rezeptnamen in Kleinbuchstaben umwandeln
-    name = name.strip().lower()
+    name = name.strip()
 
     # Zutaten in Kleinbuchstaben umwandeln und als Liste vorbereiten
-    list_ingredients = [ingredient.strip().lower() for ingredient in ingredients.split(",")]
+    list_ingredients = [ingredient.strip() for ingredient in ingredients.split(",")]
 
     # Prüfen, ob Rezeptname und Zutaten gültig sind
     error = check_input(name, list_ingredients)
@@ -120,7 +87,7 @@ def find_recipe_id(recipe_name):# Funktion: gibt die ID zu einem Rezeptnamen zur
 # Ein Rezept anhand seines Namens löschen
 def remove_recipe(recipe_name):
     # Rezeptnamen vereinheitlichen
-    recipe_name = recipe_name.strip().lower()
+    recipe_name = recipe_name.strip()
     # Die ID des Rezepts suchen
     recipe_id = find_recipe_id(recipe_name)
     # Prüfen, ob das Rezept existiert
@@ -144,9 +111,12 @@ def check_input(name, add_ingredient):
     if len(name) > 200:
         return "Rezeptname darf maximal 200 Zeichen haben!"
 
+    # Buchstaben und Leerzeichen erlauben
+    if not all(char.isalpha() or char.isspace() for char in name):
+         return "Der Rezeptname darf nur Buchstaben und Leerzeichen enthalten!"
     # Prüfen, ob der Name nur Buchstaben enthält
-    if not name.isalpha():
-        return "Der Rezeptname darf nur Buchstaben enthalten!"
+    #if not name.isalpha():
+       # return "Der Rezeptname darf nur Buchstaben enthalten!"
 
     # Jede Zutat einzeln prüfen
     for ingredient in add_ingredient:
@@ -161,9 +131,12 @@ def check_input(name, add_ingredient):
         if len(ingredient) > 100:
             return "Eine Zutat darf maximal 100 Zeichen haben!"
 
+        # Buchstaben und Leerzeichen erlauben,char.isspace() prüft, ob ein Zeichen ein Leerzeichen ist.
+        if not all(char.isalpha() or char.isspace() for char in ingredient):#all(...) prüft, ob jedes Zeichen eine dieser Bedingungen erfüllt.
+             return "Zutaten dürfen nur Buchstaben und Leerzeichen enthalten!"
         # Prüfen, ob die Zutat nur Buchstaben enthält
-        if not ingredient.isalpha():
-            return "Zutaten dürfen nur Buchstaben enthalten!"
+        #if not ingredient.isalpha():
+            #return "Zutaten dürfen nur Buchstaben enthalten!"
 
     # Keine Fehlermeldung bedeutet: Eingabe ist gültig
     return None
@@ -174,12 +147,12 @@ def check_input(name, add_ingredient):
 # Ein vorhandenes Rezept bearbeiten
 def edit_recipe(edit_name, name, ingredients, instructions):
     # Namen vereinheitlichen
-    edit_name = edit_name.strip().lower()
-    name = name.strip().lower()
+    edit_name = edit_name.strip()
+    name = name.strip()
 
     # Zutaten in eine Liste umwandeln
     list_ingredients = [
-        ingredient.strip().lower()
+        ingredient.strip()
         for ingredient in ingredients.split(",")
     ]
 

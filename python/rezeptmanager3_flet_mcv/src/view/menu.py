@@ -17,7 +17,7 @@ def menu():
         page.title = "RezeptManager3"  # Fenstertitel festlegen
 
         # Gemeinsamen Bereich für Inhalte erstellen
-        arbeitsbereich = ft.Column(
+        content_area = ft.Column(
             scroll=ft.ScrollMode.AUTO,
             expand=True,
         )
@@ -29,13 +29,13 @@ def menu():
             ft.Column(
                 controls=[
                     ft.Text("Mein Rezeptmanager", size=24),
-                    meldung,
+                    meldung ,
 
                     # Button mit der Funktion zum Anzeigen verbinden
                     ft.Button(
                         "Alle Rezepte anzeigen",
                         on_click=lambda e: show_recipes_click(
-                            e, arbeitsbereich, page
+                            e,  content_area, page
                         ),
                     ),
 
@@ -43,7 +43,7 @@ def menu():
                     ft.Button(
                         "Rezepte suchen",
                         on_click=lambda e: show_search_form(
-                            arbeitsbereich, meldung, page
+                            content_area, meldung , page
                         ),
                     ),
 
@@ -51,7 +51,7 @@ def menu():
                     ft.Button(
                         "Rezept hinzufügen",
                         on_click=lambda e: show_add_form(
-                            arbeitsbereich, meldung, page
+                            content_area, meldung , page
                         ),
                     ),
 
@@ -59,7 +59,7 @@ def menu():
                     ft.Button(
                         "Rezept bearbeiten",
                         on_click=lambda e: show_edit_form(
-                            arbeitsbereich, meldung, page
+                            content_area, meldung , page
                         ),
                     ),
 
@@ -67,7 +67,7 @@ def menu():
                     ft.Button(
                         "Rezept löschen",
                         on_click=lambda e: show_delete_form(
-                            arbeitsbereich, meldung, page
+                            content_area, meldung , page
                         ),
                     ),
 
@@ -75,15 +75,15 @@ def menu():
                     ft.Button(
                         "Rezepte speichern",
                         on_click=lambda e: save_recipe_click(
-                            e, meldung, page
+                            e, meldung , page
                         ),
                     ),
 
                     # Button mit der Ladefunktion verbinden
                     ft.Button(
-                        "Rezepte laden",on_click=lambda e: load_recipe_click( e, arbeitsbereich, meldung, page),),
+                        "Rezepte laden",on_click=lambda e: load_recipe_click( e,  content_area, meldung , page),),
 
-                    arbeitsbereich,  # Gemeinsamen Arbeitsbereich anzeigen
+                    content_area,  # Gemeinsamen Arbeitsbereich anzeigen
                 ],
                 scroll=ft.ScrollMode.AUTO,
                 expand=True,

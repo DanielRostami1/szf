@@ -16,11 +16,11 @@ def save_recipe_click(e, meldung, page):
 
 
 # Rezepte laden
-def load_recipe_click(e, arbeitsbereich, meldung, page):
+def load_recipe_click(e,  content_area, meldung, page):
     success, message = load_all_recipes()  # Rezepte laden
     meldung.value = message  # Rückmeldung anzeigen
 
     if success:  # Nur bei Erfolg die Ausgabe aktualisieren
-        display_recipes(arbeitsbereich, get_all_recipes(), page)
+        display_recipes( content_area, get_all_recipes(), page)
 
     page.update()  # Oberfläche aktualisieren
